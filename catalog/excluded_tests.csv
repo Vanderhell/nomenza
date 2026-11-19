@@ -1,0 +1,15 @@
+candidate_id,primitive_name,test,reason
+106,sign_magnitude_decode_i32,test_basic.c,broken relative include in source package
+108,ones_complement_decode_i32,test_basic.c,broken relative include in source package
+114,base_n_unpack_u32,test_basic.c,broken relative include in source package
+117,mixed_radix_decode_u32,test_basic.c,broken relative include in source package
+619,integer_unmix_u32,experiment.c,broken relative include in source package
+2143,twos_to_offset_i32,differential.c,broken relative include in source package
+2144,offset_to_twos_i32,differential.c,broken relative include in source package
+2147,signed_bias_encode_i32,differential.c,broken relative include in source package
+2148,signed_bias_decode_i32,differential.c,broken relative include in source package
+2149,signed_fold_u32,differential.c,broken relative include in source package
+2150,signed_unfold_i32,differential.c,broken relative include in source package
+2155,signed_sortkey_u32,differential.c,broken relative include in source package
+2156,signed_from_sortkey_i32,differential.c,broken relative include in source package
+2037,packed_decimal_validate_u32,2037_packed-decimal-validate-u32_test_c.c,API source is not assigned to Nomenza; excluded rather than adding another project's API as support

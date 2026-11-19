@@ -1,0 +1,27 @@
+candidate_id,primitive_name,source_domain,source_family,package_path,headers,sources,test_sources,hardware_result_recorded,assignment_confidence,assignment_basis
+105,sign_magnitude_encode_i32,utility,general_helpers,products/families/utility/general_helpers/0105_sign_magnitude_encode_i32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+106,sign_magnitude_decode_i32,utility,general_helpers,products/families/utility/general_helpers/0106_sign_magnitude_decode_i32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+107,ones_complement_encode_i32,utility,general_helpers,products/families/utility/general_helpers/0107_ones_complement_encode_i32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+108,ones_complement_decode_i32,utility,general_helpers,products/families/utility/general_helpers/0108_ones_complement_decode_i32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+113,base_n_pack_u32,utility,general_helpers,products/families/utility/general_helpers/0113_base_n_pack_u32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+114,base_n_unpack_u32,utility,general_helpers,products/families/utility/general_helpers/0114_base_n_unpack_u32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+116,mixed_radix_encode_u32,utility,general_helpers,products/families/utility/general_helpers/0116_mixed_radix_encode_u32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+117,mixed_radix_decode_u32,utility,general_helpers,products/families/utility/general_helpers/0117_mixed_radix_decode_u32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+616,digit_count_u32,utility,general_helpers,products/families/utility/general_helpers/0616_digit_count_u32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+619,integer_unmix_u32,utility,general_helpers,products/families/utility/general_helpers/0619_integer_unmix_u32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+950,residual_zigzag_u32,utility,general_helpers,products/families/utility/general_helpers/0950_residual_zigzag_u32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+1987,decimal_digit_extract_u32,utility,general_helpers,products/families/utility/general_helpers/1987_decimal_digit_extract_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+2007,decimal_replace_digit_u32,utility,general_helpers,products/families/utility/general_helpers/2007_decimal_replace_digit_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+2008,decimal_insert_digit_u32,utility,general_helpers,products/families/utility/general_helpers/2008_decimal_insert_digit_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+2009,decimal_remove_digit_u32,utility,general_helpers,products/families/utility/general_helpers/2009_decimal_remove_digit_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+2030,ascii_pair_to_bcd_u32,utility,general_helpers,products/families/utility/general_helpers/2030_ascii_pair_to_bcd_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+2037,packed_decimal_validate_u32,utility,general_helpers,products/families/utility/general_helpers/2037_packed_decimal_validate_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+2039,packed_decimal_sign_u32,utility,general_helpers,products/families/utility/general_helpers/2039_packed_decimal_sign_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+2143,twos_to_offset_i32,utility,general_helpers,products/families/utility/general_helpers/2143_twos_to_offset_i32,0,0,1,false,medium,utility subfamily name rule; inspect contract
+2144,offset_to_twos_i32,utility,general_helpers,products/families/utility/general_helpers/2144_offset_to_twos_i32,0,0,1,false,medium,utility subfamily name rule; inspect contract
+2147,signed_bias_encode_i32,utility,general_helpers,products/families/utility/general_helpers/2147_signed_bias_encode_i32,0,0,1,false,medium,utility subfamily name rule; inspect contract
+2148,signed_bias_decode_i32,utility,general_helpers,products/families/utility/general_helpers/2148_signed_bias_decode_i32,0,0,1,false,medium,utility subfamily name rule; inspect contract
+2149,signed_fold_u32,utility,general_helpers,products/families/utility/general_helpers/2149_signed_fold_u32,0,0,1,false,medium,utility subfamily name rule; inspect contract
+2150,signed_unfold_i32,utility,general_helpers,products/families/utility/general_helpers/2150_signed_unfold_i32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+2155,signed_sortkey_u32,utility,general_helpers,products/families/utility/general_helpers/2155_signed_sortkey_u32,0,0,1,false,medium,utility subfamily name rule; inspect contract
+2156,signed_from_sortkey_i32,utility,general_helpers,products/families/utility/general_helpers/2156_signed_from_sortkey_i32,0,0,1,false,medium,utility subfamily name rule; inspect contract
