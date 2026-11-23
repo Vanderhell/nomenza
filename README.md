@@ -1,8 +1,7 @@
-<p align="center"><img src="assets/banner.svg" alt="Nomenza — Numeric representation, radix and decimal conversions"></p>
+<p align="center"><img src="assets/banner.svg" alt="Nomenza"></p>
 
 # Nomenza
 
-**Numeric representation, radix and decimal conversions.**
 
 > **Status: imported for review; not release-ready.** Candidate assignment and current verification are provisional; see [Audit](docs/AUDIT.md).
 
