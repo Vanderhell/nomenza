@@ -1,5 +1,5 @@
 #include "../include/pc_mixed_radix_decode_u32.h"
-#include "../../0116_rm_mixed_radix_encode_u32/implementation/pc_mixed_radix_encode_u32.h"
+#include "pc_mixed_radix_encode_u32.h"
 #include <stdint.h>
 #include <stdio.h>
 #define CHECK(x) do { if (!(x)) { fprintf(stderr,"failed line %d\n",__LINE__); return 1; } } while (0)

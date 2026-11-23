@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "pc_decimal_replace_digit_u32.h"
 #include <assert.h>
 #include <stdint.h>

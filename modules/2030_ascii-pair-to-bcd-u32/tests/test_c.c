@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "pc_ascii_pair_to_bcd_u32.h"
 #include <stdint.h>
 #include <stdio.h>
