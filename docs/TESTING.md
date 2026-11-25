@@ -1,28 +1,35 @@
-# Nomenza Testing
+﻿# Nomenza testing and audit status
 
-## Current local evidence
+## Current source revision evidence
 
-The implemented source/header inventory contains 19 callable API functions. Direct calls now occur for all **19/19** in root CTest sources. `tests/missing_api_coverage.c` covers six previously absent calls: base-N unpack, integer unmix, mixed-radix decode, ones-complement decode, sign-magnitude decode, and signed unfold.
+- Public callable APIs: 19, declared in `include/nomenza/` and implemented in the explicit production source list.
+- Direct test call sites: 19/19 located in direct tests and preserved oracle snapshots. Presence of a call is not exhaustive semantic verification.
+- MSVC 19.42.34444.0, strict warning configuration: Debug 52/52 CTest PASS; Release 52/52 CTest PASS.
+- GCC 16.1.0 (MinGW x64), `-Wall -Wextra -Wpedantic -Werror`: Debug 52/52 PASS; Release 52/52 PASS.
+- Clang 22.1.8: NOT RUN. The installed compiler cannot link its Windows test program in this environment because required Visual C runtime libraries (`oldnames.lib`, `msvcrtd.lib`) are not available to the selected CMake toolchain.
+- ASan/UBSan: NOT RUN on this Windows toolchain; the available GCC distribution is MinGW and sanitizer runtime support was not established.
+- External installed-package consumer: PASS using `find_package(Nomenza CONFIG REQUIRED)` and `Nomenza::Nomenza`.
+- ESP32-S3 current API-level verification: **HW NOT VERIFIED**. Per-API timing and isolated flash/RAM/stack: **NOT MEASURED**.
+- Exact-current-commit GitHub Actions: pending after push. Previous runs were blocked before jobs by account spending limits; they are not test results.
 
-That test uses explicit `CHECK` logic (active in Release) and fixed-seed 100,000-case loops for base-N decoding, mixed-radix encode/decode against an independent exact positional model, signed representation decoding against the corresponding mathematical definitions, zigzag unfolding against widened arithmetic, and integer-unmix round trips against the forward 32-bit mixer. It also checks buffer/output preservation on invalid capacity and invalid parameters. Direct call coverage is not proof of full semantic completeness.
+Release checks remain active: test targets explicitly undefine `NDEBUG` (or equivalent) so preserved `assert`-based snapshot checks execute in Release. New coverage tests use explicit `CHECK` expressions.
 
-Current MSVC 19.42.34444.0 Windows x64 with strict warnings:
+The preserved snapshots retain original test cases while compiling against the current `nomenza_` API. One archived test refers to `bcd_validate`, for which there is no matching current public declaration and implementation; it is excluded and is not counted among the 19 APIs.
 
-- Release: **32/32 CTest entries PASS**.
-- Debug: **32/32 CTest entries PASS**.
-- GCC/Clang and current sanitizer results after this addition: **NOT RUN**.
-- Exact-current-commit GitHub Actions: **NOT RUN**; check after push.
-- ESP32-S3 current API-level verification: **HW NOT VERIFIED**. Per-API cycles and isolated flash/RAM/stack: **NOT MEASURED**.
+## Seeded differential coverage added
 
-Earlier compiler and hardware records in this repository refer to earlier source revisions. The historical `NOMENZA_ALL12_PASS` marker was a suite-level marker and is not complete per-API hardware evidence.
+`tests/missing_api_coverage.c` contains fixed-seed 100,000-case runs for base-N decoding against positional division, mixed-radix encode/decode against independent positional arithmetic, signed representation decoding against mathematical definitions, signed unfolding, and integer unmix against the forward mixer. It also verifies invalid capacity and output preservation for tested failure cases. These tests add direct calls for six previously uncovered operations. Other operations retain direct historical tests; their complete semantic coverage remains under review.
 
 ## Reproduce
 
 ```sh
-cmake -S . -B build -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
+cmake -S . -B build -DNOMENZA_BUILD_TESTS=ON -DNOMENZA_BUILD_ARCHIVED_MODULE_TESTS=ON -DNOMENZA_STRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
 cmake --build build --config Debug
 ctest --test-dir build -C Debug --output-on-failure
-cmake -S . -B build-release -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Release
-cmake --build build-release --config Release
-ctest --test-dir build-release -C Release --output-on-failure
 ```
+
+Use `-DCMAKE_BUILD_TYPE=Release` for GCC/Clang Release builds. Visual Studio generators select configuration with `--config Debug` or `--config Release`.
+
+## Audit limitations
+
+Direct-call counts do not establish exhaustive correctness. The 100,000-case runs apply only to the operations and domains stated above. No global correctness or worst-case performance claim is made.

@@ -1,10 +1,15 @@
-# Nomenza Performance and memory
+﻿# Nomenza performance and memory
 
-## Measured project-level evidence
+## Current measurements
 
-- ESP32-S3 project marker: `NOMENZA_ALL12_PASS`; project test firmware binary: 318496 bytes.
-- Static RAM reported by the toolchain: 22200 bytes for the `WHOLE_SKETCH` scope; this includes the test sketch/runtime and is not an isolated library footprint.
-- Per-API cycles and median/minimum/maximum timings: NOT MEASURED.
-- Isolated library flash, isolated static RAM and measured stack high-water: NOT MEASURED.
+- Current revision per-API cycles: **NOT MEASURED**.
+- Current revision isolated library flash contribution: **NOT MEASURED**.
+- Current revision isolated static RAM: **NOT MEASURED**.
+- Current revision stack usage: **NOT MEASURED**.
+- ESP32-S3 current revision API validation: **HW NOT VERIFIED**.
 
-Whole-test-firmware size must not be presented as library-only size. No per-operation timing or memory guarantee is claimed.
+## Historical project-level record
+
+A prior project-level ESP32-S3 test reported marker `NOMENZA_ALL12_PASS`, whole-test-firmware size of 318,496 bytes, and 22,200 bytes static RAM for a `WHOLE_SKETCH` scope. This is historical evidence for a different source revision and test set. It includes the test harness and runtime and must not be interpreted as isolated library footprint, current API coverage, or per-function performance.
+
+No timing, memory, stack, or worst-case execution guarantee is inferred from that record.

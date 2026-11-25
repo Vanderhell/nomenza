@@ -1,17 +1,21 @@
-# Nomenza Audit register
+﻿# Nomenza audit register
 
-## Scope and current evidence
+## Verified in this migration
 
-- Project scope: Numeric representation, radix and decimal conversions.
-- Implemented public declarations inventoried from `include/` and matched to `src/`: 19.
-- Candidate package assignments: 26; assignments are provisional and do not establish API equivalence.
-- Root CTest C sources: 13.
-- Direct-call scan: 13 root-test source, 19 preserved module-test source, 0 without a located direct call.
-- Overall readiness: imported for review; not release-ready.
+- 19 public declarations and implementations are namespaced with `nomenza_`; public headers reside in `include/nomenza/`.
+- Product CMake exports `Nomenza::Nomenza`, has an explicit source list, target-local strict warnings, install rules and a package config.
+- Every public header compiled independently; all public headers also compiled in one C++ translation unit.
+- MSVC 19.42.34444.0 Release: 52/52 CTest entries passed, including direct and preserved snapshot tests.
+- Preserved original production source bodies were namespace-migrated without algorithm changes. No production algorithm defect was confirmed during this migration.
+- One incompatible archived test references an unimplemented `bcd_validate` symbol and is excluded. It is not part of the 19 implemented public APIs.
 
-## Remaining audit work
+## Open validation
 
-- Manually review test assertions, independent references, and boundary/error behavior for every API; a direct-call scan does not prove meaningful coverage.
-- Add direct tests for the 0 implemented APIs with no located root or preserved module-test call.
-- Add and execute an individually identifiable hardware check for every API before claiming per-primitive ESP32-S3 coverage.
-- Measure per-API performance, isolated library flash/RAM, and stack use before making performance or footprint claims.
+- GCC/Clang Debug and Release, ASan, UBSan, and current MSVC Debug: NOT RUN for this namespace migration.
+- The exact pushed revision's GitHub workflow must be checked; previous attempts were blocked before jobs due an account spending limit.
+- Current ESP32-S3 API-level verification, cycle timing, isolated flash/RAM and stack measurement: NOT VERIFIED / NOT MEASURED.
+- Detailed independent semantic review of all 19 API contracts remains ongoing; direct call coverage alone is not proof of completeness.
+
+## Known source/API boundary
+
+`bcd_validate` occurs only in an archived test contract without a matching current public header and implementation. No API has been added to resolve it. The preserved historical module tree remains available for internal comparison and is not exposed through the public include hierarchy.

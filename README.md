@@ -1,38 +1,45 @@
-<p align="center"><img src="assets/banner.svg" alt="Nomenza"></p>
+﻿<p align="center"><img src="assets/banner.svg" alt="Nomenza"></p>
 
 # Nomenza
 
-Compact identifiers, numeric encodings, and symbolic value conversion.
+Nomenza is a compact C99 library for decimal editing, radix conversion, signed integer encodings and packed-decimal inspection. Its operations suit embedded protocols, compact numeric fields, telemetry formats and deterministic data conversion.
 
 ## Capabilities
 
-The library provides independent C functions for the operations represented by its public headers. Functions are intended for deterministic use in embedded and systems code; consult the API reference for exact mathematical definitions, ranges, and failure behavior.
+- Decimal digit extraction, insertion, removal, replacement and counting.
+- Base-N and mixed-radix packing/unpacking.
+- Sign-magnitude, one's-complement and zigzag/unfolded integer mappings.
+- IBM MQ packed-decimal validation and sign inspection.
+- Independent C99 translation units with a namespaced API.
 
-- C99 implementation with caller-owned inputs, outputs, and state
-- Separate source translation units for selective integration
-- No required operating-system service or dynamic allocation
+Inputs, outputs and working buffers are caller-owned. The library does not require an operating system, heap allocation or external runtime library.
 
-## Build and test
+## Quick start
+
+```c
+#include <nomenza/decimal_digit_extract_u32.h>
+#include <stdint.h>
+
+int main(void) {
+    uint8_t digit = 0;
+    if (!nomenza_decimal_digit_extract_u32(UINT32_C(4207), 2, &digit)) return 1;
+    return digit == 2 ? 0 : 2;
+}
+```
+
+## Build and integrate
 
 ```sh
-cmake -S . -B build -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
+cmake -S . -B build -DNOMENZA_BUILD_TESTS=ON -DCMAKE_BUILD_TYPE=Debug
 cmake --build build --config Debug
 ctest --test-dir build -C Debug --output-on-failure
 ```
 
-For direct integration, include the header for each selected operation and compile its corresponding source file. CMake builds a static library and optional host tests.
+For CMake consumers, link `Nomenza::Nomenza` using `add_subdirectory()` or install the package and use `find_package(Nomenza CONFIG REQUIRED)`. For selective source integration, compile the required `src/*.c` files and add `include/` to the include path. See [Architecture](docs/ARCHITECTURE.md) and [API Reference](docs/API_REFERENCE.md).
 
 ## Validation status
 
-The repository's host CI workflow is available from the [Actions page](https://github.com/Vanderhell/nomenza/actions). The current product APIs have not yet completed the full independent contract and coverage review. ESP32-S3 API-level validation for the current source revision: **HW NOT VERIFIED**. Per-function cycles and isolated flash, static RAM, and stack measurements: **NOT MEASURED**. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md) for the evidence and remaining scope.
-
-## Documentation
-
-- [API reference](docs/API_REFERENCE.md)
-- [Functional guide](docs/FAMILY_GUIDE.md)
-- [Architecture](docs/ARCHITECTURE.md)
-- [Testing](docs/TESTING.md)
-- [Performance](docs/PERFORMANCE.md)
+MSVC Release on the migrated namespace revision passed 52/52 registered CTest entries. GCC, Clang, sanitizers and Debug for this exact revision remain **NOT RUN**. Current ESP32-S3 API validation is **HW NOT VERIFIED**; current per-API timing and isolated memory figures are **NOT MEASURED**. Details and historical measurement scope are recorded in [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md) and [Performance](docs/PERFORMANCE.md). CI status is available on the [Actions page](https://github.com/Vanderhell/nomenza/actions).
 
 ## License
 

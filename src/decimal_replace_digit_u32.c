@@ -1,0 +1,2 @@
+#include <nomenza/decimal_replace_digit_u32.h>
+bool nomenza_decimal_replace_digit_u32(uint32_t value,uint8_t index,uint8_t digit,uint32_t *result){uint32_t factor=1u;int64_t replaced;uint8_t i,old;if(result==0||index>9u||digit>9u)return false;for(i=0u;i<index;++i)factor*=10u;old=(uint8_t)((value/factor)%10u);replaced=(int64_t)value+((int64_t)digit-old)*(int64_t)factor;if(replaced>UINT32_MAX)return false;*result=(uint32_t)replaced;return true;}

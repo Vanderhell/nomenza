@@ -1,15 +1,13 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
-
-#include "pc_base_n_unpack_u32.h"
-#include "pc_integer_unmix_u32.h"
-#include "pc_mixed_radix_decode_u32.h"
-#include "pc_mixed_radix_encode_u32.h"
-#include "pc_ones_complement_decode_i32.h"
-#include "pc_sign_magnitude_decode_i32.h"
-#include "pc_signed_unfold_i32.h"
-
+#include <nomenza/base_n_unpack_u32.h>
+#include <nomenza/integer_unmix_u32.h>
+#include <nomenza/mixed_radix_decode_u32.h>
+#include <nomenza/mixed_radix_encode_u32.h>
+#include <nomenza/ones_complement_decode_i32.h>
+#include <nomenza/sign_magnitude_decode_i32.h>
+#include <nomenza/signed_unfold_i32.h>
 #define CHECK(condition) do { \
     if (!(condition)) { \
         fprintf(stderr, "check failed at %s:%d: %s\n", __FILE__, __LINE__, #condition); \
@@ -52,7 +50,7 @@ int main(void)
             expected[expected_count++] = remaining % base;
             remaining /= base;
         } while (remaining != 0u);
-        CHECK(pc_base_n_unpack_u32(value, base, actual, 32u, &count));
+        CHECK(nomenza_base_n_unpack_u32(value, base, actual, 32u, &count));
         CHECK(count == expected_count);
         for (j = 0u; j < count; ++j) CHECK(actual[j] == expected[count - 1u - j]);
         {
@@ -60,7 +58,7 @@ int main(void)
             uint32_t canary[32];
             size_t k;
             for (k = 0u; k < 32u; ++k) canary[k] = UINT32_C(0xcccccccc);
-            CHECK(!pc_base_n_unpack_u32(value, base, canary, expected_count - 1u, &unchanged));
+            CHECK(!nomenza_base_n_unpack_u32(value, base, canary, expected_count - 1u, &unchanged));
             CHECK(unchanged == 777u);
             for (k = 0u; k < 32u; ++k) CHECK(canary[k] == UINT32_C(0xcccccccc));
         }
@@ -83,13 +81,13 @@ int main(void)
                 remaining /= radices[j];
             }
         }
-        CHECK(pc_mixed_radix_decode_u32(value, radices, 4u, digits, 4u));
+        CHECK(nomenza_mixed_radix_decode_u32(value, radices, 4u, digits, 4u));
         CHECK(memcmp(digits, decoded, sizeof digits) == 0);
-        CHECK(pc_mixed_radix_encode_u32(digits, radices, 4u, &encoded));
+        CHECK(nomenza_mixed_radix_encode_u32(digits, radices, 4u, &encoded));
         CHECK(encoded == value);
         {
             uint32_t canary[4] = { 10u, 11u, 12u, 13u };
-            CHECK(!pc_mixed_radix_decode_u32(value, radices, 4u, canary, 3u));
+            CHECK(!nomenza_mixed_radix_decode_u32(value, radices, 4u, canary, 3u));
             CHECK(canary[0] == 10u && canary[1] == 11u && canary[2] == 12u && canary[3] == 13u);
         }
     }
@@ -103,25 +101,25 @@ int main(void)
         uint32_t inverted = ~code;
         int32_t expected_oc = (code & UINT32_C(0x80000000)) != 0u ?
                               (inverted == 0u ? 0 : -(int32_t)inverted) : (int32_t)code;
-        CHECK(pc_sign_magnitude_decode_i32(code, &got) && got == expected_sm);
-        CHECK(pc_ones_complement_decode_i32(code, &got) && got == expected_oc);
-        CHECK(pc_signed_unfold_i32(code) == ((code & 1u) == 0u ?
+        CHECK(nomenza_sign_magnitude_decode_i32(code, &got) && got == expected_sm);
+        CHECK(nomenza_ones_complement_decode_i32(code, &got) && got == expected_oc);
+        CHECK(nomenza_signed_unfold_i32(code) == ((code & 1u) == 0u ?
               (int32_t)(code >> 1) : (int32_t)(-(int64_t)(code >> 1) - 1)));
-        CHECK(mixer_reference(pc_integer_unmix_u32(code)) == code);
+        CHECK(mixer_reference(nomenza_integer_unmix_u32(code)) == code);
     }
     {
         int32_t out = 42;
         uint32_t digit = 99u;
         size_t count = 88u;
-        CHECK(!pc_sign_magnitude_decode_i32(0u, NULL));
-        CHECK(!pc_ones_complement_decode_i32(0u, NULL));
-        CHECK(!pc_base_n_unpack_u32(123u, 1u, &digit, 1u, &count));
+        CHECK(!nomenza_sign_magnitude_decode_i32(0u, NULL));
+        CHECK(!nomenza_ones_complement_decode_i32(0u, NULL));
+        CHECK(!nomenza_base_n_unpack_u32(123u, 1u, &digit, 1u, &count));
         CHECK(digit == 99u && count == 88u);
-        CHECK(!pc_base_n_unpack_u32(123u, 10u, &digit, 1u, &count));
+        CHECK(!nomenza_base_n_unpack_u32(123u, 10u, &digit, 1u, &count));
         CHECK(digit == 99u && count == 88u);
-        CHECK(!pc_mixed_radix_decode_u32(0u, NULL, 1u, &digit, 1u));
-        CHECK(pc_signed_unfold_i32(0u) == 0);
-        CHECK(pc_signed_unfold_i32(UINT32_MAX) == INT32_MIN);
+        CHECK(!nomenza_mixed_radix_decode_u32(0u, NULL, 1u, &digit, 1u));
+        CHECK(nomenza_signed_unfold_i32(0u) == 0);
+        CHECK(nomenza_signed_unfold_i32(UINT32_MAX) == INT32_MIN);
         (void)out;
     }
     return 0;

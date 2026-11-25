@@ -1,0 +1,2 @@
+#include <nomenza/decimal_insert_digit_u32.h>
+bool nomenza_decimal_insert_digit_u32(uint32_t value,uint8_t index,uint8_t digit,uint32_t *result){uint32_t scan=value,factor=1u,high,low;uint64_t out;uint8_t count=1u,i;if(result==0||digit>9u)return false;while(scan>=10u){scan/=10u;++count;}if(index>count)return false;if(index==count){out=digit;for(i=0u;i<count;++i)out*=10u;out+=value;}else{for(i=0u;i<index;++i)factor*=10u;high=value/factor;low=value%factor;out=((uint64_t)high*10u+digit)*factor+low;}if(out>UINT32_MAX)return false;*result=(uint32_t)out;return true;}

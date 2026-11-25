@@ -1,2 +1,0 @@
-#include "pc_decimal_remove_digit_u32.h"
-bool pc_decimal_remove_digit_u32(uint32_t value,uint8_t index,uint32_t *result){uint32_t scan=value,factor=1u,high,low;uint8_t i,count=1u;if(result==0)return false;while(scan>=10u){scan/=10u;++count;}if(index>=count)return false;for(i=0u;i<index;++i)factor*=10u;low=value%factor;if(index==9u)high=0u;else high=value/(factor*10u);*result=high*factor+low;return true;}

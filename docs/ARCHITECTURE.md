@@ -1,20 +1,28 @@
-# Nomenza Architecture and integration
+﻿# Nomenza architecture and integration
 
-## Project layout
+## Source layout
 
-- `include/`: public C headers.
-- `src/`: staged implementation files linked by the static target.
-- `modules/`: preserved candidate packages and provenance, including source tests and historical hardware records when present.
-- `tests/`: tests registered by the root CMake configuration.
-- `catalog/modules.csv`: source-candidate mapping and artifact evidence.
+- `include/nomenza/`: public, self-contained C99 headers.
+- `src/`: explicitly listed production translation units; each public operation can be selected independently where its implementation is self-contained.
+- `tests/`: direct tests and preserved oracle snapshots, enabled only by an explicit CMake option.
+- `cmake/`: package configuration for installation and `find_package()`.
+
+Production code uses a library-specific `nomenza_` namespace. Historical test snapshots are isolated from the public include tree and do not define product APIs.
 
 ## CMake integration
 
+Consumer project:
+
 ```cmake
 add_subdirectory(path/to/nomenza)
-target_link_libraries(your_target PRIVATE nomenza)
+target_link_libraries(app PRIVATE Nomenza::Nomenza)
 ```
 
-For selected-file integration, compile the corresponding `src/*.c` file(s) and add `include/` to the include path. Verify all transitive project dependencies and strict C99 compatibility for the selected subset; imported sources may still need dependency review.
+Installed package:
 
-No operating-system service is required by the root library target. Check each selected primitive's implementation for allocation and stack requirements before embedded use.
+```cmake
+find_package(Nomenza CONFIG REQUIRED)
+target_link_libraries(app PRIVATE Nomenza::Nomenza)
+```
+
+Configure optional checks with `-DNOMENZA_BUILD_TESTS=ON`. Strict warnings are target-local and enabled by `NOMENZA_STRICT_WARNINGS`; consuming project compiler settings are not changed. Selected-source integration consists of compiling the corresponding `src/*.c` file and adding `include/` to the include path.
