@@ -37,7 +37,7 @@ An included declaration without a matching implementation in this project is not
 - Header description: No adjacent API description found.
 - Valid ranges, rounding, failure and aliasing behavior: consult the complete header and implementation; any behavior not explicitly specified remains undocumented and needs review.
 - Implementation: `src/0114_base-n-unpack-u32_pc_base_n_unpack_u32.c`
-- Test inventory: A direct call occurs in a preserved module test source; registration is conditional on module source availability and the test not requiring optional __int128.
+- Direct test call: `tests/missing_api_coverage.c`; 100,000 deterministic input cases.
 - Per-API hardware result: NOT VERIFIED by the historical project-level marker; no API-isolated hardware check is recorded.
 
 ### `pc_decimal_digit_extract_u32`
@@ -97,7 +97,7 @@ An included declaration without a matching implementation in this project is not
 - Header description: No adjacent API description found.
 - Valid ranges, rounding, failure and aliasing behavior: consult the complete header and implementation; any behavior not explicitly specified remains undocumented and needs review.
 - Implementation: `src/0619_integer-unmix-u32_pc_integer_unmix_u32.c`
-- Test inventory: A direct call occurs in a preserved module test source; registration is conditional on module source availability and the test not requiring optional __int128.
+- Direct test call: `tests/missing_api_coverage.c`; 100,000 deterministic input cases.
 - Per-API hardware result: NOT VERIFIED by the historical project-level marker; no API-isolated hardware check is recorded.
 
 ### `pc_mixed_radix_decode_u32`
@@ -107,7 +107,7 @@ An included declaration without a matching implementation in this project is not
 - Header description: No adjacent API description found.
 - Valid ranges, rounding, failure and aliasing behavior: consult the complete header and implementation; any behavior not explicitly specified remains undocumented and needs review.
 - Implementation: `src/0117_mixed-radix-decode-u32_pc_mixed_radix_decode_u32.c`
-- Test inventory: A direct call occurs in a preserved module test source; registration is conditional on module source availability and the test not requiring optional __int128.
+- Direct test call: `tests/missing_api_coverage.c`; 100,000 deterministic input cases.
 - Per-API hardware result: NOT VERIFIED by the historical project-level marker; no API-isolated hardware check is recorded.
 
 ### `pc_mixed_radix_encode_u32`
@@ -127,7 +127,7 @@ An included declaration without a matching implementation in this project is not
 - Header description: No adjacent API description found.
 - Valid ranges, rounding, failure and aliasing behavior: consult the complete header and implementation; any behavior not explicitly specified remains undocumented and needs review.
 - Implementation: `src/0108_ones-complement-decode-i32_pc_ones_complement_decode_i32.c`
-- Test inventory: A direct call occurs in a preserved module test source; registration is conditional on module source availability and the test not requiring optional __int128.
+- Direct test call: `tests/missing_api_coverage.c`; 100,000 deterministic input cases.
 - Per-API hardware result: NOT VERIFIED by the historical project-level marker; no API-isolated hardware check is recorded.
 
 ### `pc_ones_complement_encode_i32`
@@ -177,7 +177,7 @@ An included declaration without a matching implementation in this project is not
 - Header description: No adjacent API description found.
 - Valid ranges, rounding, failure and aliasing behavior: consult the complete header and implementation; any behavior not explicitly specified remains undocumented and needs review.
 - Implementation: `src/0106_sign-magnitude-decode-i32_pc_sign_magnitude_decode_i32.c`
-- Test inventory: A direct call occurs in a preserved module test source; registration is conditional on module source availability and the test not requiring optional __int128.
+- Direct test call: `tests/missing_api_coverage.c`; 100,000 deterministic input cases.
 - Per-API hardware result: NOT VERIFIED by the historical project-level marker; no API-isolated hardware check is recorded.
 
 ### `pc_sign_magnitude_encode_i32`
@@ -197,7 +197,7 @@ An included declaration without a matching implementation in this project is not
 - Header description: No adjacent API description found.
 - Valid ranges, rounding, failure and aliasing behavior: consult the complete header and implementation; any behavior not explicitly specified remains undocumented and needs review.
 - Implementation: `src/2150_signed-unfold-i32_pc_signed_unfold_i32.c`
-- Test inventory: A direct call occurs in a preserved module test source; registration is conditional on module source availability and the test not requiring optional __int128.
+- Direct test call: `tests/missing_api_coverage.c`; 100,000 deterministic input cases.
 - Per-API hardware result: NOT VERIFIED by the historical project-level marker; no API-isolated hardware check is recorded.
 
 ## Declarations not implemented in this project

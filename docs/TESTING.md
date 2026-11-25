@@ -1,6 +1,22 @@
 # Nomenza Testing
 
-## Reproduce the strict C99 host checks
+## Current local evidence
+
+The implemented source/header inventory contains 19 callable API functions. Direct calls now occur for all **19/19** in root CTest sources. `tests/missing_api_coverage.c` covers six previously absent calls: base-N unpack, integer unmix, mixed-radix decode, ones-complement decode, sign-magnitude decode, and signed unfold.
+
+That test uses explicit `CHECK` logic (active in Release) and fixed-seed 100,000-case loops for base-N decoding, mixed-radix encode/decode against an independent exact positional model, signed representation decoding against the corresponding mathematical definitions, zigzag unfolding against widened arithmetic, and integer-unmix round trips against the forward 32-bit mixer. It also checks buffer/output preservation on invalid capacity and invalid parameters. Direct call coverage is not proof of full semantic completeness.
+
+Current MSVC 19.42.34444.0 Windows x64 with strict warnings:
+
+- Release: **32/32 CTest entries PASS**.
+- Debug: **32/32 CTest entries PASS**.
+- GCC/Clang and current sanitizer results after this addition: **NOT RUN**.
+- Exact-current-commit GitHub Actions: **NOT RUN**; check after push.
+- ESP32-S3 current API-level verification: **HW NOT VERIFIED**. Per-API cycles and isolated flash/RAM/stack: **NOT MEASURED**.
+
+Earlier compiler and hardware records in this repository refer to earlier source revisions. The historical `NOMENZA_ALL12_PASS` marker was a suite-level marker and is not complete per-API hardware evidence.
+
+## Reproduce
 
 ```sh
 cmake -S . -B build -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
@@ -10,25 +26,3 @@ cmake -S . -B build-release -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUIL
 cmake --build build-release --config Release
 ctest --test-dir build-release -C Release --output-on-failure
 ```
-
-## Recorded host results (2026-11-23)
-
-- GCC 16.1.0 Debug/Release: PASS (31 / 31 CTest entries).
-- Clang 22.1.8 Debug/Release: PASS (12 / 12 CTest entries).
-- MSVC Debug/Release: PASS / PASS (local project run plus private Actions for projects with remotes).
-- GCC 13.3.0 ASan/UBSan: PASS / PASS on the current source revision (Ubuntu 24.04 via WSL locally or private Actions).
-- Root CTest C source files: 13.
-- Direct-call inventory: 13/19 names occur in root CTest source files; 19 have a direct call in preserved module test sources; 0 have no located direct call.
-
-The call inventory is syntactic evidence, not a review of test assertions, oracle independence, or semantic completeness. CMake currently enables compatible module test sources by default; project test status is reported separately and must be checked before treating any source call as validated. Release checks remain active through `-UNDEBUG` (GCC/Clang) or `/UNDEBUG` (MSVC) on test targets.
-
-## ESP32-S3 evidence
-
-- Current hardware status: `HW NOT VERIFIED`; COM36 was not present in the current device inventory on 2026-11-23. No device was modified.
-- Individual per-API hardware checks, cycle counts and isolated memory measurements: NOT RUN.
-- Any project marker below is historical project-suite evidence from 2026-11-19, not current hardware verification.
-
-- Device: COM36, ESP32-S3 revision 0.2, configured at 240 MHz with 16 MB flash and 8 MB PSRAM.
-- Project marker: `NOMENZA_ALL12_PASS` — 12 compiled root-test programs reported PASS.
-- This run exercises project test programs; it does not report a separately identified hardware test for every public API.
-- Archived tests outside the root CTest wiring are not covered by this result.
