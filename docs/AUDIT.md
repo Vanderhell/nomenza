@@ -19,3 +19,4 @@
 ## Known source/API boundary
 
 `bcd_validate` occurs only in an archived test contract without a matching current public header and implementation. No API has been added to resolve it. The preserved historical module tree remains available for internal comparison and is not exposed through the public include hierarchy.
+- Exact-commit Actions run `45697057856` for `cd85ef1f27960ee15efb644446b474f6453e2de9`: 8/8 jobs were prevented from starting by the GitHub account payment/spending-limit restriction (check-run annotations); no workflow tests executed.

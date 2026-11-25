@@ -33,3 +33,4 @@ Use `-DCMAKE_BUILD_TYPE=Release` for GCC/Clang Release builds. Visual Studio gen
 ## Audit limitations
 
 Direct-call counts do not establish exhaustive correctness. The 100,000-case runs apply only to the operations and domains stated above. No global correctness or worst-case performance claim is made.
+- Exact commit `cd85ef1f27960ee15efb644446b474f6453e2de9`: GitHub Actions run [45697057856](https://github.com/Vanderhell/nomenza/actions/runs/45697057856) marked all eight matrix jobs failed before steps started. Check-run annotations explicitly cite account payment/spending-limit status. This is a remote execution blocker, not a code test result.
