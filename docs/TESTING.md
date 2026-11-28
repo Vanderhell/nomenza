@@ -34,3 +34,8 @@ Use `-DCMAKE_BUILD_TYPE=Release` for GCC/Clang Release builds. Visual Studio gen
 
 Direct-call counts do not establish exhaustive correctness. The 100,000-case runs apply only to the operations and domains stated above. No global correctness or worst-case performance claim is made.
 - Exact commit `cd85ef1f27960ee15efb644446b474f6453e2de9`: GitHub Actions run [45697057856](https://github.com/Vanderhell/nomenza/actions/runs/45697057856) marked all eight matrix jobs failed before steps started. Check-run annotations explicitly cite account payment/spending-limit status. This is a remote execution blocker, not a code test result.
+
+
+## Latest pushed commit
+
+Commit `21230dff0bdc4866c1df733faa22d56ca9229008` has workflow run [46093903152](https://github.com/Vanderhell/nomenza/actions/runs/46093903152). GitHub prevented all eight jobs from starting before steps because of an account payment/spending-limit restriction (confirmed in check annotations). A retry was blocked the same way. Remote CI and sanitizer execution are **NOT RUN** for this commit; local MSVC Release validation remains 52/52.

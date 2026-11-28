@@ -16,7 +16,7 @@
 ## Open validation
 
 - GCC/Clang Debug and Release, ASan, UBSan, and current MSVC Debug: NOT RUN for this namespace migration.
-- The exact pushed revision's GitHub workflow must be checked; previous attempts were blocked before jobs due an account spending limit.
+- Final push commit `21230dff0bdc4866c1df733faa22d56ca9229008`: workflow run [46093903152](https://github.com/Vanderhell/nomenza/actions/runs/46093903152) failed all eight jobs before any step; GitHub annotations cite account payments/spending limit. Remote test result is NOT RUN. A manual retry was also blocked for the same reason.
 - Current ESP32-S3 API-level verification, cycle timing, isolated flash/RAM and stack measurement: NOT VERIFIED / NOT MEASURED.
 - Detailed independent semantic review of all 19 API contracts remains ongoing; direct call coverage alone is not proof of completeness.
 
