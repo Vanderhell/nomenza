@@ -149,4 +149,4 @@ if(NOMENZA_BUILD_TESTS)
       add_test(NAME "Nomenza_module_${test_name}" COMMAND "nomenza_module_test_${test_name}")
     endforeach()
   endif()
-endif()\n
+endif()

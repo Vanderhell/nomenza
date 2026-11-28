@@ -9,6 +9,10 @@
 - Preserved original production source bodies were namespace-migrated without algorithm changes. No production algorithm defect was confirmed during this migration.
 - One incompatible archived test references an unimplemented `bcd_validate` symbol and is excluded. It is not part of the 19 implemented public APIs.
 
+## Confirmed build integration defect
+
+- A literal backslash-n token at the end of the top-level `CMakeLists.txt` caused a CMake parse error when Nomenza was added as a subdirectory. Reproduction: `cmake -S <collection integration> -B <build>` stopped at `CMakeLists.txt:152` with `Expected a command name, got unquoted argument with text "\n"`. Removed only the two trailing characters. The standalone MSVC Release configure/build then succeeded and CTest passed 52/52. The shared all-library integration is the permanent regression check.
+
 ## Open validation
 
 - GCC/Clang Debug and Release, ASan, UBSan, and current MSVC Debug: NOT RUN for this namespace migration.
