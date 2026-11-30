@@ -4,12 +4,15 @@
 
 - Public callable APIs: 19, declared in `include/nomenza/` and implemented in the explicit production source list.
 - Direct test call sites: 19/19 located in direct tests and preserved oracle snapshots. Presence of a call is not exhaustive semantic verification.
-- MSVC 19.42.34444.0, strict warning configuration: Debug 52/52 CTest PASS; Release 52/52 CTest PASS.
-- GCC 16.1.0 (MinGW x64), `-Wall -Wextra -Wpedantic -Werror`: Debug 52/52 PASS; Release 52/52 PASS.
-- Clang 22.1.8: NOT RUN. The installed compiler cannot link its Windows test program in this environment because required Visual C runtime libraries (`oldnames.lib`, `msvcrtd.lib`) are not available to the selected CMake toolchain.
+- After archive relocation, MSVC 19.42.34444.0, strict warnings: Debug 52/52 CTest PASS; Release 52/52 PASS. The optional `__int128` reference setting was disabled.
+- After archive relocation, GCC 16.1.0 (MinGW x64), `-Wall -Wextra -Wpedantic -Werror`: Debug 52/52 PASS; Release 52/52 PASS.
+- After archive relocation, ClangCL 19.1.5 with Visual Studio 2022 x64: Debug 52/52 PASS; Release 52/52 PASS. The optional wide-integer reference setting was enabled.
+- Preserved module source checks build in Debug and Release under GCC, MSVC and ClangCL.
+- Linux Clang 22.1.8: NOT RUN on this revision; ClangCL was used for current local Clang-family validation.
 - ASan/UBSan: NOT RUN on this Windows toolchain; the available GCC distribution is MinGW and sanitizer runtime support was not established.
 - External installed-package consumer: PASS using `find_package(Nomenza CONFIG REQUIRED)` and `Nomenza::Nomenza`.
 - ESP32-S3 current API-level verification: **HW NOT VERIFIED**. Per-API timing and isolated flash/RAM/stack: **NOT MEASURED**.
+- The 26 original module packages (83 files) were moved to `tests/oracle/legacy_modules/`; SHA-256 comparison against the internal PrimitiveCore backup found 83/83 identical files. The archive remains outside installation.
 - Exact-current-commit GitHub Actions: pending after push. Previous runs were blocked before jobs by account spending limits; they are not test results.
 
 Release checks remain active: test targets explicitly undefine `NDEBUG` (or equivalent) so preserved `assert`-based snapshot checks execute in Release. New coverage tests use explicit `CHECK` expressions.
