@@ -13,7 +13,7 @@
 - External installed-package consumer: PASS using `find_package(Nomenza CONFIG REQUIRED)` and `Nomenza::Nomenza`.
 - ESP32-S3 current API-level verification: **HW NOT VERIFIED**. Per-API timing and isolated flash/RAM/stack: **NOT MEASURED**.
 - The 26 original module packages (83 files) were moved to `tests/oracle/legacy_modules/`; SHA-256 comparison against the internal PrimitiveCore backup found 83/83 identical files. The archive remains outside installation.
-- Exact-current-commit GitHub Actions: pending after push. Previous runs were blocked before jobs by account spending limits; they are not test results.
+- GitHub Actions for archive-relocation commit `a981ac31c70ef678e12add37db43f1d2bf93854a`: run [46382363767](https://github.com/Vanderhell/nomenza/actions/runs/46382363767), all eight jobs blocked before startup by account billing/spending enforcement. Remote validation is **BLOCKED / NOT RUN**, not a code test result.
 
 Release checks remain active: test targets explicitly undefine `NDEBUG` (or equivalent) so preserved `assert`-based snapshot checks execute in Release. New coverage tests use explicit `CHECK` expressions.
 

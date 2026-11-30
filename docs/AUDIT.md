@@ -17,6 +17,7 @@
 ## Open validation
 
 - GCC ASan/UBSan and Linux Clang 22: NOT RUN on the relocated-source revision. ClangCL has been run as recorded in `TESTING.md`.
+- GitHub Actions for archive-relocation commit `a981ac31c70ef678e12add37db43f1d2bf93854a`: run [46382363767](https://github.com/Vanderhell/nomenza/actions/runs/46382363767) was blocked before all eight jobs started; remote tests are BLOCKED / NOT RUN.
 - Final push commit `21230dff0bdc4866c1df733faa22d56ca9229008`: workflow run [46093903152](https://github.com/Vanderhell/nomenza/actions/runs/46093903152) failed all eight jobs before any step; GitHub annotations cite account payments/spending limit. Remote test result is NOT RUN. A manual retry was also blocked for the same reason.
 - Current ESP32-S3 API-level verification, cycle timing, isolated flash/RAM and stack measurement: NOT VERIFIED / NOT MEASURED.
 - Detailed independent semantic review of all 19 API contracts remains ongoing; direct call coverage alone is not proof of completeness.
