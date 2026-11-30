@@ -6,7 +6,7 @@
 - Product CMake exports `Nomenza::Nomenza`, has an explicit source list, target-local strict warnings, install rules and a package config.
 - Every public header compiled independently; all public headers also compiled in one C++ translation unit.
 - After relocating preserved module sources, GCC 16.1 Debug/Release: 52/52 CTest PASS each; MSVC 19.42 Debug/Release: 52/52 PASS each; ClangCL 19.1.5 Debug/Release: 52/52 PASS each. Preserved module source checks build in all six configurations.
-- The 26 original module packages (83 files) are preserved in the test-only tree and SHA-256 compared against the internal PrimitiveCore copy: 83/83 match.
+- The 26 original module packages (83 files) are preserved in the test-only tree; the preserved file set was SHA-256 checked at relocation: 83/83 matched.
 - Preserved original production source bodies were namespace-migrated without algorithm changes. No production algorithm defect was confirmed during this migration.
 - One incompatible archived test references an unimplemented `bcd_validate` symbol and is excluded. It is not part of the 19 implemented public APIs.
 
