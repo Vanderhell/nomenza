@@ -39,7 +39,7 @@ For CMake consumers, link `Nomenza::Nomenza` using `add_subdirectory()` or insta
 
 ## Validation status
 
-After moving the preserved module sources into the test-only oracle tree, GCC 16.1 Debug/Release passed 52/52 CTest each; MSVC 19.42 and ClangCL 19.1.5 Debug/Release passed 52/52 each. ASan/UBSan are **NOT RUN**; GitHub Actions run `46382363767` for this change was blocked before job execution by account billing/spending enforcement. Current ESP32-S3 API validation is **HW NOT VERIFIED**; current per-API timing and isolated memory figures are **NOT MEASURED**. Details are recorded in [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md) and [Performance](docs/PERFORMANCE.md). CI status is available on the [Actions page](https://github.com/Vanderhell/nomenza/actions).
+GCC 16.1, MSVC 19.42, and ClangCL 19.1.5 each pass 52/52 CTest checks in Debug and Release. ASan/UBSan: **NOT RUN**. ESP32-S3 API validation: **HW NOT VERIFIED**. Per-API timing and isolated memory figures: **NOT MEASURED**. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md) for details.
 
 ## License
 
