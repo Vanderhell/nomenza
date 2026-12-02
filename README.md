@@ -8,7 +8,7 @@ Nomenza is a compact C99 library for decimal editing, radix conversion, signed i
 
 - Decimal digit extraction, insertion, removal, replacement and counting.
 - Base-N and mixed-radix packing/unpacking.
-- Sign-magnitude, one's-complement and zigzag/unfolded integer mappings.
+- Sign-magnitude, one's-complement, biased signed-offset and zigzag/unfolded integer mappings.
 - IBM MQ packed-decimal validation and sign inspection.
 - Independent C99 translation units with a namespaced API.
 
@@ -39,7 +39,9 @@ For CMake consumers, link `Nomenza::Nomenza` using `add_subdirectory()` or insta
 
 ## Validation status
 
-GCC 16.1, MSVC 19.42, and ClangCL 19.1.5 each pass 52/52 CTest checks in Debug and Release. ASan/UBSan: **NOT RUN**. ESP32-S3 API validation: **HW NOT VERIFIED**. Per-API timing and isolated memory figures: **NOT MEASURED**. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md) for details.
+The public API currently contains 21 functions. The test suite is registered through CTest and is run in Debug and Release configurations; details and exact recorded results are listed in [Testing](docs/TESTING.md).
+
+GCC 16.1, MSVC 19.42, and ClangCL 19.1.5 each pass 55/55 CTest checks in Debug and Release. ASan/UBSan: **NOT RUN**. ESP32-S3 API validation: **HW NOT VERIFIED**. Per-API timing and isolated memory figures: **NOT MEASURED**. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md) for details.
 
 ## License
 

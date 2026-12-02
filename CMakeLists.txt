@@ -32,7 +32,9 @@ set(NOMENZA_SOURCES
     src/residual_zigzag_u32.c
     src/signed_unfold_i32.c
     src/sign_magnitude_decode_i32.c
-    src/sign_magnitude_encode_i32.c)
+    src/sign_magnitude_encode_i32.c
+    src/twos_to_offset_i32.c
+    src/offset_to_twos_i32.c)
 
 add_library(nomenza STATIC ${NOMENZA_SOURCES})
 add_library(Nomenza::Nomenza ALIAS nomenza)

@@ -1,6 +1,6 @@
 ﻿# Nomenza API reference
 
-Nomenza exposes 19 public C99 functions in four functional groups. Headers are self-contained in `include/nomenza/` and declare functions with C linkage when included from C++. The CMake target is `Nomenza::Nomenza`.
+Nomenza exposes 21 public C99 functions in four functional groups. Headers are self-contained in `include/nomenza/` and declare functions with C linkage when included from C++. The CMake target is `Nomenza::Nomenza`.
 
 The declarations below are the public signatures. Unless a header explicitly states a failure-side effect, callers should treat output and input buffers as distinct and must not rely on their contents after a failed call. Boolean functions report success with `true`; they do not imply a specific error code.
 
@@ -34,6 +34,8 @@ The declarations below are the public signatures. Unless a header explicitly sta
 | `bool nomenza_ones_complement_decode_i32(uint32_t encoded, int32_t *value);` | Decodes a one's-complement word; the boolean result indicates accepted representation. | [header](../include/nomenza/ones_complement_decode_i32.h) |
 | `int32_t nomenza_signed_unfold_i32(uint32_t code);` | Maps an unsigned 32-bit code to its signed unfolded value. | [header](../include/nomenza/signed_unfold_i32.h) |
 | `uint32_t nomenza_residual_zigzag_u32(int32_t residual);` | Maps a signed residual to an unsigned zigzag code. | [header](../include/nomenza/residual_zigzag_u32.h) |
+| `bool nomenza_twos_to_offset_i32(int32_t value, uint32_t offset, uint32_t *code);` | Computes `offset + value` when representable in `uint32_t`; otherwise returns false without modifying `*code`. [Direct test](../tests/twos_offset_roundtrip_test.c) | [header](../include/nomenza/twos_to_offset_i32.h) |
+| `bool nomenza_offset_to_twos_i32(uint32_t code, uint32_t offset, int32_t *binary);` | Computes `code - offset` when representable in `int32_t`; otherwise returns false without modifying `*binary`. [Direct test](../tests/twos_offset_roundtrip_test.c) | [header](../include/nomenza/offset_to_twos_i32.h) |
 
 ## Packed decimal and integer mixing
 
