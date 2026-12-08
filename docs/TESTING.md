@@ -22,3 +22,12 @@ On 2026-12-08, GCC 16.1.0, Clang 22.1.8 using the Windows GNU target, and MSVC 1
 
 - Direct API call scan: 21/21 public callable functions are called from test source compiled into a CTest-registered executable. This records direct call coverage; it is not branch or exhaustive correctness coverage.
 - Sanitizers: MSYS2 Clang 22.1.7, Debug, `-fsanitize=address,undefined` ? configure, build and all registered CTest tests passed.
+
+
+## ESP32-S3 hardware validation ? 2026-12-08
+
+- Result: `NOMENZA_HW_ALL_PASS`, 34/34 registered test programs passed; first failed test index 0.
+- Target: ESP32-S3 revision v0.2 at 240 MHz.
+- Toolchain: ESP-IDF v5.5.1, Xtensa GCC 14.2.0; build used `-O3` with test checks active via `-UNDEBUG`.
+- The run included exhaustive byte-pair conversion checks, exhaustive digit-position sweeps, seeded full-width values, inverse identities and 1,065,544 decode/oracle/round-trip cases.
+- Only the application image was flashed.
