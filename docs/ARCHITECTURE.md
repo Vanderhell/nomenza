@@ -1,4 +1,4 @@
-﻿# Nomenza architecture and integration
+# Nomenza architecture and integration
 
 ## Source layout
 
@@ -7,7 +7,6 @@
 - `tests/`: direct tests and independent reference implementations. Test-only sources are excluded from installation and the production target.
 - `cmake/`: package configuration for installation and `find_package()`.
 
-Production code uses a library-specific `nomenza_` namespace. Historical test snapshots are isolated from the public include tree and do not define product APIs.
 
 ## CMake integration
 

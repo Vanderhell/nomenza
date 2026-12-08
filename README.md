@@ -1,4 +1,4 @@
-﻿<p align="center"><img src="assets/banner.svg" alt="Nomenza"></p>
+<p align="center"><img src="assets/banner.svg" alt="Nomenza"></p>
 
 # Nomenza
 
@@ -40,8 +40,6 @@ For CMake consumers, link `Nomenza::Nomenza` using `add_subdirectory()` or insta
 ## Validation status
 
 The public API currently contains 21 functions. The test suite is registered through CTest and is run in Debug and Release configurations; details and exact recorded results are listed in [Testing](docs/TESTING.md).
-
-GCC 16.1, MSVC 19.42, and ClangCL 19.1.5 each pass 55/55 CTest checks in Debug and Release. ASan/UBSan: **NOT RUN**. ESP32-S3 API validation: **HW NOT VERIFIED**. Per-API timing and isolated memory figures: **NOT MEASURED**. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md) for details.
 
 ## License
 
