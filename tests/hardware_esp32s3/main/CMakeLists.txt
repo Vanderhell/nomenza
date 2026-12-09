@@ -1,4 +1,4 @@
-set(ROOT "${CMAKE_CURRENT_LIST_DIR}/../../..")
+﻿set(ROOT "${CMAKE_CURRENT_LIST_DIR}/../../..")
 set(HW_TEST_SOURCES
 "${ROOT}/tests/ascii_pair_to_bcd_u32_test_c.c"
 "${ROOT}/tests/base_n_pack_u32_test_basic.c"
@@ -58,10 +58,12 @@ set(HW_LIBRARY_SOURCES
 "${ROOT}/src/signed_unfold_i32.c"
 "${ROOT}/src/twos_to_offset_i32.c"
 )
-idf_component_register(SRCS "runner.c" ${HW_TEST_SOURCES} ${HW_LIBRARY_SOURCES}
+idf_component_register(SRCS "runner.c" "hw_trace.c" ${HW_TEST_SOURCES} ${HW_LIBRARY_SOURCES}
   INCLUDE_DIRS "${ROOT}/include" "${ROOT}/src" "${ROOT}/tests")
 set_source_files_properties("runner.c" ${HW_TEST_SOURCES} ${HW_LIBRARY_SOURCES}
   PROPERTIES COMPILE_OPTIONS "-std=gnu99;-O3;-UNDEBUG")
+set_source_files_properties(${HW_LIBRARY_SOURCES}
+  PROPERTIES COMPILE_OPTIONS "-std=gnu99;-O3;-UNDEBUG;-finstrument-functions" )
 set_source_files_properties("${ROOT}/tests/ascii_pair_to_bcd_u32_test_c.c" PROPERTIES COMPILE_DEFINITIONS main=hw_test_0)
 set_source_files_properties("${ROOT}/tests/base_n_pack_u32_test_basic.c" PROPERTIES COMPILE_DEFINITIONS main=hw_test_1)
 set_source_files_properties("${ROOT}/tests/decimal_digit_extract_u32_test_c.c" PROPERTIES COMPILE_DEFINITIONS main=hw_test_2)
